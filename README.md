@@ -11,12 +11,13 @@ A fast, searchable cheat sheet for **every built-in Artisan command** of a fresh
 - **All 123 visible commands** of a default Laravel 13.47 app, read from `php artisan list --format=json`, including `tinker`, `pail` and `test`, which ship with the skeleton as packages.
 - **Curated examples** for the commands you use every day (`make:model -mcr`, `migrate:fresh --seed`, `queue:work` flags, `schedule:work`, `optimize`, `route:list --path`, `tinker --execute` and many more). Every example is checked against the command definition by the test suite.
 - **Instant fuzzy search** across names, descriptions, options and examples. `mkmodel` finds `make:model`, `fresh` finds `migrate:fresh`, `--seed` lists every command with a `--seed` option and `-mcr` finds the command that accepts all three shortcuts.
-- **Category filters:** Make, Migrate, Database, Queue, Schedule, Cache & Optimize, App, Install & Publish and Console.
+- **Category filters:** Make, Migrate, Database, Queue, Schedule, Cache & Optimize, App, Install & Publish and Console. While you search, each filter shows how many matches it holds.
 - **Click to copy** any command or example, with the `php artisan` prefix included.
 - **Full reference** for each command: usage line, arguments, options, shortcuts and defaults, plus the global options every command accepts.
 - **Dark and light themes.** It follows your system setting and remembers your choice.
 - **Keyboard first:** press `/` to search, use the arrow keys to move through results.
 - **Deep links** to a command, a search or a category.
+- **Printable:** print the page (or a filtered view such as `#cat=queue`) for a two-column paper cheat sheet.
 - **Works offline:** open `index.html` straight from disk. The data is also shipped as a classic script, so nothing has to be fetched.
 
 ## Keyboard shortcuts

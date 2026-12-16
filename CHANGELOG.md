@@ -10,6 +10,7 @@ First release.
 - 181 curated examples for the most used commands, each validated against the command definition.
 - Fuzzy search across names, descriptions, options and examples, including shortcut clusters such as `-mcr`.
 - Category filters, click-to-copy, dark and light themes, `/` to search, arrow key navigation and deep links via the URL hash.
+- Per-category match counts while searching and a print stylesheet.
 - Works offline from `file://`; the data ships as both JSON and a classic script.
 - `scripts/extract.mjs` to rebuild the data from `php artisan list --format=json`.
 - Test suite built on `node:test`.
