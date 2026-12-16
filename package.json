@@ -1,0 +1,23 @@
+{
+  "name": "laravel-artisan-cheatsheet",
+  "version": "1.0.0",
+  "description": "A fast, searchable, offline cheat sheet for every built-in Laravel Artisan command.",
+  "private": true,
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/laravel-artisan-cheatsheet/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/laravel-artisan-cheatsheet.git"
+  },
+  "keywords": [
+    "laravel",
+    "artisan",
+    "cheatsheet",
+    "php",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
