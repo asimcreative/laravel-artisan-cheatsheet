@@ -368,6 +368,10 @@ button {
   border-color: var(--border-strong);
 }
 
+.chip.is-empty {
+  opacity: 0.45;
+}
+
 .chip[aria-pressed="true"] {
   color: var(--on-accent);
   background: var(--accent);

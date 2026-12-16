@@ -100,16 +100,19 @@
 
   /* Rendering */
 
+  // Chip counts follow the current search, so you can see which category
+  // holds the matches before switching to it.
   function renderChips() {
-    var counts = { all: commands.length };
-    commands.forEach(function (command) {
+    var pool = state.query.trim() ? Search.search(commands, state.query) : commands;
+    var counts = { all: pool.length };
+    pool.forEach(function (command) {
       counts[command.category] = (counts[command.category] || 0) + 1;
     });
     var items = [{ id: 'all', label: 'All' }].concat(data.categories);
     els.chips.innerHTML = items
       .map(function (category) {
         return (
-          '<button class="chip" type="button" data-category="' + category.id + '" aria-pressed="' +
+          '<button class="chip' + (counts[category.id] ? '' : ' is-empty') + '" type="button" data-category="' + category.id + '" aria-pressed="' +
           (state.category === category.id) + '"' + (category.description ? ' title="' + escapeHtml(category.description) + '"' : '') + '>' +
           escapeHtml(category.label) + ' <span class="chip-count">' + (counts[category.id] || 0) + '</span></button>'
         );
