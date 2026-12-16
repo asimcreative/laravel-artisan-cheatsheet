@@ -424,7 +424,9 @@
       var target = visible[state.active >= 0 ? state.active : 0];
       if (target) {
         event.preventDefault();
-        location.hash = target.name;
+        // Setting the same hash again fires no hashchange, so open it directly.
+        if (decodeURIComponent(location.hash.slice(1)) === target.name) openCommand(target.name, true);
+        else location.hash = target.name;
       }
     } else if (event.key === 'Escape') {
       if (els.search.value) {
