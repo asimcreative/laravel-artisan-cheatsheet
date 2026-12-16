@@ -141,7 +141,7 @@
     var summary = parts.join(', ');
     summary = summary.charAt(0).toUpperCase() + summary.slice(1);
 
-    var body = '<p class="label">Usage</p><pre class="usage">' + escapeHtml(command.usage) + '</pre>';
+    var body = '<p class="label">Usage</p><pre class="usage">' + commandHtml(command.usage) + '</pre>';
     if (command.help) body += '<p class="label">Help</p><p class="help-text">' + escapeHtml(command.help) + '</p>';
 
     if (command.arguments.length) {
