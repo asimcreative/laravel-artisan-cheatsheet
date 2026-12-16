@@ -348,7 +348,7 @@
     { "cmd": "lang:publish", "description": "Create the lang directory with the default translation files" }
   ],
   "stub:publish": [
-    { "cmd": "stub:publish", "description": "Copy the make:* stubs to stubs/ so you can customise generated files" }
+    { "cmd": "stub:publish", "description": "Copy the make:* stubs to stubs/ so you can customise what the make commands create" }
   ],
   "list": [
     { "cmd": "list make", "description": "List the commands of one namespace" }

@@ -96,7 +96,7 @@ Only add commands and options you have checked in a real Laravel application.
 npm test
 ```
 
-Uses the built-in Node.js test runner (Node 20 or newer), no packages to install. The tests cover:
+Uses the built-in Node.js test runner (Node 22 or newer), no packages to install. The tests cover:
 
 - the shape of `data/commands.json` (fields, types, categories, sorting, no hidden commands, no repeated global options) and that `data/commands.js` holds the same data
 - every curated example: it must sit under the right command and only use options and arguments that exist

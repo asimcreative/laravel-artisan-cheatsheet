@@ -5446,7 +5446,7 @@
       "examples": [
         {
           "cmd": "stub:publish",
-          "description": "Copy the make:* stubs to stubs/ so you can customise generated files"
+          "description": "Copy the make:* stubs to stubs/ so you can customise what the make commands create"
         }
       ]
     },
