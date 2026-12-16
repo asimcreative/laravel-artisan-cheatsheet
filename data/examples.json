@@ -1,1 +1,365 @@
-{}
+{
+  "about": [
+    { "cmd": "about", "description": "Overview of the app: versions, environment, drivers and cache status" },
+    { "cmd": "about --only=environment", "description": "Show only one section of the overview" },
+    { "cmd": "about --json", "description": "Machine-readable output, handy for bug reports and scripts" }
+  ],
+  "serve": [
+    { "cmd": "serve", "description": "Start the PHP development server on http://127.0.0.1:8000" },
+    { "cmd": "serve --port=8080", "description": "Use a different port" },
+    { "cmd": "serve --host=0.0.0.0 --port=8000", "description": "Listen on all interfaces so phones and other devices on your network can reach it" }
+  ],
+  "tinker": [
+    { "cmd": "tinker", "description": "Open an interactive REPL with your application booted" },
+    { "cmd": "tinker --execute=\"dump(config('app.env'))\"", "description": "Run a single expression and exit" }
+  ],
+  "down": [
+    { "cmd": "down", "description": "Put the application into maintenance mode (503 for every request)" },
+    { "cmd": "down --secret=\"my-bypass-phrase\"", "description": "Visit /my-bypass-phrase once to get a cookie that bypasses maintenance mode" },
+    { "cmd": "down --with-secret", "description": "Let Laravel create a random bypass secret and print it" },
+    { "cmd": "down --render=\"errors::503\"", "description": "Pre-render a view so it can be served before the framework fully boots" },
+    { "cmd": "down --retry=60 --refresh=15", "description": "Send Retry-After: 60 and ask browsers to refresh every 15 seconds" },
+    { "cmd": "down --redirect=/", "description": "Redirect every request to a single path during maintenance" }
+  ],
+  "up": [
+    { "cmd": "up", "description": "Bring the application out of maintenance mode" }
+  ],
+  "key:generate": [
+    { "cmd": "key:generate", "description": "Set APP_KEY in .env (do this once per environment)" },
+    { "cmd": "key:generate --show", "description": "Print a new key without touching .env" }
+  ],
+  "storage:link": [
+    { "cmd": "storage:link", "description": "Create the public/storage symlink to storage/app/public" },
+    { "cmd": "storage:link --relative", "description": "Use a relative symlink (requires composer require symfony/filesystem)" }
+  ],
+  "env:encrypt": [
+    { "cmd": "env:encrypt", "description": "Encrypt .env to .env.encrypted and print the decryption key" },
+    { "cmd": "env:encrypt --env=staging", "description": "Encrypt .env.staging instead" }
+  ],
+  "env:decrypt": [
+    { "cmd": "env:decrypt --key=base64:your-key-here", "description": "Decrypt .env.encrypted back to .env (the key can also come from LARAVEL_ENV_ENCRYPTION_KEY)" },
+    { "cmd": "env:decrypt --env=staging --force", "description": "Decrypt .env.staging.encrypted, overwriting an existing .env.staging" }
+  ],
+  "pail": [
+    { "cmd": "pail", "description": "Tail your application logs in real time" },
+    { "cmd": "pail --filter=\"QueryException\"", "description": "Only show entries that contain the given text" },
+    { "cmd": "pail --level=error", "description": "Only show entries of a given log level" },
+    { "cmd": "pail --user=1", "description": "Only show entries written while user 1 was authenticated" }
+  ],
+  "test": [
+    { "cmd": "test", "description": "Run the test suite with Laravel's test runner output" },
+    { "cmd": "test --parallel", "description": "Run tests in parallel processes" },
+    { "cmd": "test --coverage --min=80", "description": "Collect coverage and fail below 80% (needs Xdebug or PCOV)" },
+    { "cmd": "test --profile", "description": "List the ten slowest tests" }
+  ],
+  "make:model": [
+    { "cmd": "make:model Post -mcr", "description": "Model plus migration and a resource controller" },
+    { "cmd": "make:model Post -mfs", "description": "Model plus migration, factory and seeder" },
+    { "cmd": "make:model Post --all", "description": "Migration, seeder, factory, policy, resource controller and form requests in one go" },
+    { "cmd": "make:model Comment -mc --api", "description": "Model, migration and an API resource controller (no create/edit methods)" },
+    { "cmd": "make:model Post -m --pest", "description": "Model and migration with a Pest feature test" },
+    { "cmd": "make:model RoleUser --pivot", "description": "Custom intermediate (pivot) table model" }
+  ],
+  "make:controller": [
+    { "cmd": "make:controller PostController", "description": "Empty controller in app/Http/Controllers" },
+    { "cmd": "make:controller PhotoController --resource --model=Photo", "description": "Resource controller with route model binding type-hints for Photo" },
+    { "cmd": "make:controller PhotoController --model=Photo --resource --requests", "description": "Resource controller plus StorePhotoRequest and UpdatePhotoRequest" },
+    { "cmd": "make:controller Api/PostController --api", "description": "API resource controller without create and edit, in a subfolder" },
+    { "cmd": "make:controller ProvisionServer --invokable", "description": "Single-action controller with __invoke()" },
+    { "cmd": "make:controller ProfileController --singleton", "description": "Singleton resource controller (show, edit, update)" }
+  ],
+  "make:migration": [
+    { "cmd": "make:migration create_flights_table", "description": "New table migration; the table name is guessed from the migration name" },
+    { "cmd": "make:migration add_votes_to_users_table --table=users", "description": "Migration that modifies an existing table" },
+    { "cmd": "make:migration create_orders_table --create=orders", "description": "Explicitly name the table to create" }
+  ],
+  "make:request": [
+    { "cmd": "make:request StorePostRequest", "description": "Form request class with authorize() and rules()" }
+  ],
+  "make:resource": [
+    { "cmd": "make:resource UserResource", "description": "API resource that transforms a single model" },
+    { "cmd": "make:resource UserCollection", "description": "Names ending in Collection create a resource collection" },
+    { "cmd": "make:resource User --collection", "description": "Force a resource collection for any name" }
+  ],
+  "make:policy": [
+    { "cmd": "make:policy PostPolicy --model=Post", "description": "Policy with viewAny, view, create, update, delete, restore and forceDelete stubs" }
+  ],
+  "make:job": [
+    { "cmd": "make:job ProcessPodcast", "description": "Queued job class in app/Jobs" },
+    { "cmd": "make:job ImportCsv --batched", "description": "Job that uses the Batchable trait for Bus::batch()" },
+    { "cmd": "make:job SyncInventory --sync", "description": "Job that runs synchronously instead of being queued" }
+  ],
+  "make:event": [
+    { "cmd": "make:event OrderShipped", "description": "Event class in app/Events" }
+  ],
+  "make:listener": [
+    { "cmd": "make:listener SendShipmentNotification --event=OrderShipped", "description": "Listener whose handle() is type-hinted with the event" },
+    { "cmd": "make:listener SendShipmentNotification --event=OrderShipped --queued", "description": "Queued listener (implements ShouldQueue)" }
+  ],
+  "make:mail": [
+    { "cmd": "make:mail OrderShipped", "description": "Mailable class in app/Mail" },
+    { "cmd": "make:mail OrderShipped --markdown=mail.orders.shipped", "description": "Mailable plus a Markdown view at resources/views/mail/orders/shipped.blade.php" }
+  ],
+  "make:notification": [
+    { "cmd": "make:notification InvoicePaid", "description": "Notification class in app/Notifications" },
+    { "cmd": "make:notification InvoicePaid --markdown=mail.invoice.paid", "description": "Notification with a Markdown mail template" }
+  ],
+  "make:middleware": [
+    { "cmd": "make:middleware EnsureTokenIsValid", "description": "Middleware class in app/Http/Middleware; register it in bootstrap/app.php" }
+  ],
+  "make:seeder": [
+    { "cmd": "make:seeder UserSeeder", "description": "Seeder in database/seeders; call it from DatabaseSeeder or with db:seed --class" }
+  ],
+  "make:factory": [
+    { "cmd": "make:factory PostFactory --model=Post", "description": "Factory bound to the Post model" }
+  ],
+  "make:test": [
+    { "cmd": "make:test UserTest", "description": "Feature test in tests/Feature" },
+    { "cmd": "make:test UserTest --unit", "description": "Unit test in tests/Unit" },
+    { "cmd": "make:test UserTest --pest", "description": "Pest-style test instead of a PHPUnit class" }
+  ],
+  "make:command": [
+    { "cmd": "make:command SendEmails", "description": "Console command in app/Console/Commands (auto-registered)" },
+    { "cmd": "make:command SendEmails --command=mail:send", "description": "Set the terminal name used to call the command" }
+  ],
+  "make:component": [
+    { "cmd": "make:component Alert", "description": "Class-based Blade component plus its view" },
+    { "cmd": "make:component forms.input --view", "description": "Anonymous component: only resources/views/components/forms/input.blade.php" }
+  ],
+  "make:enum": [
+    { "cmd": "make:enum OrderStatus --string", "description": "String-backed enum" },
+    { "cmd": "make:enum Priority --int", "description": "Integer-backed enum" }
+  ],
+  "make:observer": [
+    { "cmd": "make:observer UserObserver --model=User", "description": "Observer with created, updated, deleted, restored and forceDeleted methods" }
+  ],
+  "make:rule": [
+    { "cmd": "make:rule Uppercase", "description": "Validation rule class implementing ValidationRule" }
+  ],
+  "make:provider": [
+    { "cmd": "make:provider BillingServiceProvider", "description": "Service provider; it is added to bootstrap/providers.php for you" }
+  ],
+  "make:class": [
+    { "cmd": "make:class Services/PaymentGateway", "description": "Plain PHP class at app/Services/PaymentGateway.php" }
+  ],
+  "make:view": [
+    { "cmd": "make:view users.index", "description": "Blade view at resources/views/users/index.blade.php" }
+  ],
+  "make:queue-table": [
+    { "cmd": "make:queue-table", "description": "Migration for the jobs table (the default skeleton already ships one)" }
+  ],
+  "migrate": [
+    { "cmd": "migrate", "description": "Run all pending migrations" },
+    { "cmd": "migrate --force", "description": "Run in production without the confirmation prompt (deploy scripts)" },
+    { "cmd": "migrate --pretend", "description": "Print the SQL that would run, without running it" },
+    { "cmd": "migrate --seed", "description": "Migrate, then run the database seeder" },
+    { "cmd": "migrate --step", "description": "Put each migration in its own batch so you can roll back one at a time" },
+    { "cmd": "migrate --isolated", "description": "Take an atomic lock so only one server migrates at a time" }
+  ],
+  "migrate:fresh": [
+    { "cmd": "migrate:fresh", "description": "Drop every table and run all migrations from scratch (destroys data)" },
+    { "cmd": "migrate:fresh --seed", "description": "Rebuild the database and seed it, the classic local reset" },
+    { "cmd": "migrate:fresh --seed --seeder=DemoSeeder", "description": "Rebuild and run a specific seeder" }
+  ],
+  "migrate:refresh": [
+    { "cmd": "migrate:refresh --seed", "description": "Roll back every migration, migrate again and seed (destroys data)" },
+    { "cmd": "migrate:refresh --step=5", "description": "Roll back and re-run only the last five migrations" }
+  ],
+  "migrate:rollback": [
+    { "cmd": "migrate:rollback", "description": "Roll back the last batch of migrations" },
+    { "cmd": "migrate:rollback --step=3", "description": "Roll back the last three migrations" },
+    { "cmd": "migrate:rollback --batch=3", "description": "Roll back a specific batch" },
+    { "cmd": "migrate:rollback --pretend", "description": "Show the SQL a rollback would run" }
+  ],
+  "migrate:reset": [
+    { "cmd": "migrate:reset", "description": "Roll back every migration" }
+  ],
+  "migrate:status": [
+    { "cmd": "migrate:status", "description": "Show which migrations have run and their batch" },
+    { "cmd": "migrate:status --pending", "description": "List only migrations that have not run yet" }
+  ],
+  "schema:dump": [
+    { "cmd": "schema:dump", "description": "Dump the current schema to database/schema so fresh migrations start from it" },
+    { "cmd": "schema:dump --prune", "description": "Dump the schema and delete the existing migration files" }
+  ],
+  "db": [
+    { "cmd": "db", "description": "Open the database CLI (mysql, psql, sqlite3...) for the default connection" },
+    { "cmd": "db mysql", "description": "Open the CLI for a named connection" }
+  ],
+  "db:seed": [
+    { "cmd": "db:seed", "description": "Run Database\\Seeders\\DatabaseSeeder" },
+    { "cmd": "db:seed --class=UserSeeder", "description": "Run a single seeder" },
+    { "cmd": "db:seed --force", "description": "Seed in production without the confirmation prompt" }
+  ],
+  "db:show": [
+    { "cmd": "db:show", "description": "Overview of the database: connection, size and tables" },
+    { "cmd": "db:show --counts --views", "description": "Include row counts and views (can be slow on large databases)" }
+  ],
+  "db:table": [
+    { "cmd": "db:table users", "description": "Columns, indexes and foreign keys of a table" }
+  ],
+  "db:wipe": [
+    { "cmd": "db:wipe", "description": "Drop all tables without running migrations (destroys data)" }
+  ],
+  "db:monitor": [
+    { "cmd": "db:monitor --databases=mysql,pgsql --max=100", "description": "Dispatch DatabaseBusy when a connection count exceeds 100 (schedule it every minute)" }
+  ],
+  "model:show": [
+    { "cmd": "model:show User", "description": "Attributes, casts, relations, events and observers of a model" }
+  ],
+  "model:prune": [
+    { "cmd": "model:prune", "description": "Delete records of models using Prunable or MassPrunable (schedule it daily)" },
+    { "cmd": "model:prune --pretend", "description": "Report how many records would be pruned" },
+    { "cmd": "model:prune --model=\"App\\Models\\Flight\"", "description": "Prune a single model" }
+  ],
+  "queue:work": [
+    { "cmd": "queue:work", "description": "Process jobs on the default connection and queue" },
+    { "cmd": "queue:work redis --queue=high,default", "description": "Use the redis connection and empty the high queue before default" },
+    { "cmd": "queue:work --tries=3 --backoff=10 --timeout=90", "description": "Retry failed jobs up to 3 times, 10 s apart, killing any job running over 90 s" },
+    { "cmd": "queue:work --stop-when-empty", "description": "Exit once the queue is empty (cron, CI or shared hosting)" },
+    { "cmd": "queue:work --max-jobs=1000 --max-time=3600", "description": "Exit after 1000 jobs or one hour so Supervisor restarts a fresh worker" },
+    { "cmd": "queue:work --once", "description": "Process a single job and exit" },
+    { "cmd": "queue:work --memory=256 --sleep=3", "description": "Restart above 256 MB and poll every 3 s when idle" }
+  ],
+  "queue:listen": [
+    { "cmd": "queue:listen", "description": "Like queue:work but reloads your code for every job: slower, fine for local development" }
+  ],
+  "queue:restart": [
+    { "cmd": "queue:restart", "description": "Gracefully restart workers after their current job; run on every deploy" }
+  ],
+  "queue:failed": [
+    { "cmd": "queue:failed", "description": "List failed jobs with their IDs" }
+  ],
+  "queue:retry": [
+    { "cmd": "queue:retry all", "description": "Push every failed job back onto its queue" },
+    { "cmd": "queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece", "description": "Retry one failed job by its ID" },
+    { "cmd": "queue:retry --queue=emails", "description": "Retry all failed jobs from one queue" },
+    { "cmd": "queue:retry --range=1-5", "description": "Retry failed jobs by numeric ID range" }
+  ],
+  "queue:forget": [
+    { "cmd": "queue:forget ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece", "description": "Delete a single failed job" }
+  ],
+  "queue:flush": [
+    { "cmd": "queue:flush", "description": "Delete all failed jobs" },
+    { "cmd": "queue:flush --hours=48", "description": "Delete failed jobs older than 48 hours" }
+  ],
+  "queue:prune-failed": [
+    { "cmd": "queue:prune-failed --hours=48", "description": "Prune failed job records older than 48 hours" }
+  ],
+  "queue:prune-batches": [
+    { "cmd": "queue:prune-batches --hours=48 --unfinished=72", "description": "Prune finished batches older than 48 h and unfinished ones older than 72 h" }
+  ],
+  "queue:clear": [
+    { "cmd": "queue:clear redis --queue=emails", "description": "Delete all pending jobs from the emails queue on redis" }
+  ],
+  "queue:monitor": [
+    { "cmd": "queue:monitor redis:default,redis:deployments --max=100", "description": "Dispatch QueueBusy when a queue holds more than 100 jobs" }
+  ],
+  "queue:pause": [
+    { "cmd": "queue:pause redis:emails", "description": "Workers stop taking jobs from the emails queue on redis (format connection:queue)" }
+  ],
+  "queue:resume": [
+    { "cmd": "queue:resume redis:emails", "description": "Resume a paused queue" }
+  ],
+  "schedule:work": [
+    { "cmd": "schedule:work", "description": "Run the scheduler every minute in the foreground; use it locally instead of cron" }
+  ],
+  "schedule:run": [
+    { "cmd": "schedule:run", "description": "Run due tasks once; call it from cron: * * * * * cd /path-to-app && php artisan schedule:run >> /dev/null 2>&1" }
+  ],
+  "schedule:list": [
+    { "cmd": "schedule:list", "description": "List scheduled tasks and when they run next" },
+    { "cmd": "schedule:list --next", "description": "Sort tasks by their next due date" }
+  ],
+  "schedule:test": [
+    { "cmd": "schedule:test", "description": "Pick a scheduled task from a list and run it now" },
+    { "cmd": "schedule:test --name=\"emails:send\"", "description": "Run the scheduled task with that name" }
+  ],
+  "schedule:interrupt": [
+    { "cmd": "schedule:interrupt", "description": "Stop an in-progress schedule:run; add it to deploys when you use sub-minute tasks" }
+  ],
+  "optimize": [
+    { "cmd": "optimize", "description": "Cache config, events, routes and views in one step; run it on deploy" },
+    { "cmd": "optimize --except=routes", "description": "Skip one of the tasks (config, events, routes, views)" }
+  ],
+  "optimize:clear": [
+    { "cmd": "optimize:clear", "description": "Clear the config, cache, compiled, events, routes and views caches" }
+  ],
+  "config:cache": [
+    { "cmd": "config:cache", "description": "Combine all config files into one cached file; env() returns null outside config afterwards" }
+  ],
+  "config:clear": [
+    { "cmd": "config:clear", "description": "Remove the cached config file" }
+  ],
+  "config:show": [
+    { "cmd": "config:show database", "description": "Pretty-print a whole config file" },
+    { "cmd": "config:show app.timezone", "description": "Show a single config key" }
+  ],
+  "config:publish": [
+    { "cmd": "config:publish", "description": "Choose a framework config file to publish into config/" },
+    { "cmd": "config:publish cors", "description": "Publish config/cors.php" },
+    { "cmd": "config:publish --all", "description": "Publish every framework config file" }
+  ],
+  "route:list": [
+    { "cmd": "route:list", "description": "Every registered route with method, URI, name and action" },
+    { "cmd": "route:list --path=api", "description": "Only routes whose URI matches api" },
+    { "cmd": "route:list --except-vendor", "description": "Hide routes registered by packages" },
+    { "cmd": "route:list --method=POST", "description": "Filter by HTTP method" },
+    { "cmd": "route:list --name=admin", "description": "Filter by route name" },
+    { "cmd": "route:list -v", "description": "Also show the middleware of each route" }
+  ],
+  "route:cache": [
+    { "cmd": "route:cache", "description": "Cache route registration for faster boot in production" }
+  ],
+  "route:clear": [
+    { "cmd": "route:clear", "description": "Remove the route cache" }
+  ],
+  "view:cache": [
+    { "cmd": "view:cache", "description": "Pre-compile all Blade templates" }
+  ],
+  "view:clear": [
+    { "cmd": "view:clear", "description": "Delete compiled Blade templates" }
+  ],
+  "event:list": [
+    { "cmd": "event:list", "description": "Every event with its listeners" },
+    { "cmd": "event:list --event=OrderShipped", "description": "Only events matching the given name" }
+  ],
+  "cache:clear": [
+    { "cmd": "cache:clear", "description": "Flush the default cache store" },
+    { "cmd": "cache:clear redis", "description": "Flush a specific store" }
+  ],
+  "cache:forget": [
+    { "cmd": "cache:forget users.count", "description": "Remove a single key from the cache" }
+  ],
+  "install:api": [
+    { "cmd": "install:api", "description": "Create routes/api.php and install Laravel Sanctum" },
+    { "cmd": "install:api --passport", "description": "Install Laravel Passport instead of Sanctum" }
+  ],
+  "install:broadcasting": [
+    { "cmd": "install:broadcasting", "description": "Create routes/channels.php and set up broadcasting" },
+    { "cmd": "install:broadcasting --reverb", "description": "Set up broadcasting with Laravel Reverb" }
+  ],
+  "vendor:publish": [
+    { "cmd": "vendor:publish", "description": "Pick a provider or tag to publish from a list" },
+    { "cmd": "vendor:publish --tag=laravel-errors", "description": "Publish the framework error views to resources/views/errors" },
+    { "cmd": "vendor:publish --provider=\"Vendor\\Package\\PackageServiceProvider\"", "description": "Publish everything a package's service provider offers" }
+  ],
+  "lang:publish": [
+    { "cmd": "lang:publish", "description": "Create the lang directory with the default translation files" }
+  ],
+  "stub:publish": [
+    { "cmd": "stub:publish", "description": "Copy the make:* stubs to stubs/ so you can customise generated files" }
+  ],
+  "list": [
+    { "cmd": "list make", "description": "List the commands of one namespace" }
+  ],
+  "help": [
+    { "cmd": "help migrate", "description": "Show the usage, arguments and options of a command" }
+  ],
+  "completion": [
+    { "cmd": "completion bash", "description": "Print the bash completion script for Artisan" }
+  ],
+  "docs": [
+    { "cmd": "docs eloquent", "description": "Open a documentation page in the browser" }
+  ]
+}

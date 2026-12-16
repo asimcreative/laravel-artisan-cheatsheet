@@ -156,6 +156,20 @@
           "description": "Output the information as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "about",
+          "description": "Overview of the app: versions, environment, drivers and cache status"
+        },
+        {
+          "cmd": "about --only=environment",
+          "description": "Show only one section of the overview"
+        },
+        {
+          "cmd": "about --json",
+          "description": "Machine-readable output, handy for bug reports and scripts"
+        }
       ]
     },
     {
@@ -207,6 +221,16 @@
           "description": "Only clear cache locks",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "cache:clear",
+          "description": "Flush the default cache store"
+        },
+        {
+          "cmd": "cache:clear redis",
+          "description": "Flush a specific store"
+        }
       ]
     },
     {
@@ -230,7 +254,13 @@
           "default": null
         }
       ],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "cache:forget users.count",
+          "description": "Remove a single key from the cache"
+        }
+      ]
     },
     {
       "name": "cache:prune-stale-tags",
@@ -290,7 +320,13 @@
         }
       ],
       "help": "The completion command dumps the shell completion script required\nto use shell autocompletion (currently, bash, fish, zsh completion are supported).\n\nStatic installation\n-------------------\n\nDump the script to a global completion file and restart your shell:\n\n artisan completion bash.exe | sudo tee /etc/bash_completion.d/artisan\n\nOr dump the script to a local file and source it:\n\n artisan completion bash.exe > completion.sh\n\n # source the file whenever you use the project\n source completion.sh\n\n # or add this line at the end of your \"~/.bashrc\" file:\n source /path/to/completion.sh\n\nDynamic installation\n--------------------\n\nAdd this to the end of your shell configuration file (e.g. \"~/.bashrc\"):\n\n eval \"$(php artisan completion bash)\"",
-      "source": "symfony/console"
+      "source": "symfony/console",
+      "examples": [
+        {
+          "cmd": "completion bash",
+          "description": "Print the bash completion script for Artisan"
+        }
+      ]
     },
     {
       "name": "config:cache",
@@ -298,7 +334,13 @@
       "description": "Create a cache file for faster configuration loading",
       "usage": "php artisan config:cache",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "config:cache",
+          "description": "Combine all config files into one cached file; env() returns null outside config afterwards"
+        }
+      ]
     },
     {
       "name": "config:clear",
@@ -306,7 +348,13 @@
       "description": "Remove the configuration cache file",
       "usage": "php artisan config:clear",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "config:clear",
+          "description": "Remove the cached config file"
+        }
+      ]
     },
     {
       "name": "config:publish",
@@ -341,6 +389,20 @@
           "description": "Overwrite any existing configuration files",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "config:publish",
+          "description": "Choose a framework config file to publish into config/"
+        },
+        {
+          "cmd": "config:publish cors",
+          "description": "Publish config/cors.php"
+        },
+        {
+          "cmd": "config:publish --all",
+          "description": "Publish every framework config file"
+        }
       ]
     },
     {
@@ -357,7 +419,17 @@
           "default": null
         }
       ],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "config:show database",
+          "description": "Pretty-print a whole config file"
+        },
+        {
+          "cmd": "config:show app.timezone",
+          "description": "Show a single config key"
+        }
+      ]
     },
     {
       "name": "db",
@@ -401,6 +473,16 @@
           "description": "Connect to the pooled connection",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "db",
+          "description": "Open the database CLI (mysql, psql, sqlite3...) for the default connection"
+        },
+        {
+          "cmd": "db mysql",
+          "description": "Open the CLI for a named connection"
+        }
       ]
     },
     {
@@ -427,6 +509,12 @@
           "multiple": false,
           "description": "The maximum number of connections that can be open before an event is dispatched",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "db:monitor --databases=mysql,pgsql --max=100",
+          "description": "Dispatch DatabaseBusy when a connection count exceeds 100 (schedule it every minute)"
         }
       ]
     },
@@ -471,6 +559,20 @@
           "multiple": false,
           "description": "Force the operation to run when in production",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "db:seed",
+          "description": "Run Database\\Seeders\\DatabaseSeeder"
+        },
+        {
+          "cmd": "db:seed --class=UserSeeder",
+          "description": "Run a single seeder"
+        },
+        {
+          "cmd": "db:seed --force",
+          "description": "Seed in production without the confirmation prompt"
         }
       ]
     },
@@ -526,6 +628,16 @@
           "description": "Show the user defined types",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "db:show",
+          "description": "Overview of the database: connection, size and tables"
+        },
+        {
+          "cmd": "db:show --counts --views",
+          "description": "Include row counts and views (can be slow on large databases)"
+        }
       ]
     },
     {
@@ -560,6 +672,12 @@
           "multiple": false,
           "description": "Output the table information as JSON",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "db:table users",
+          "description": "Columns, indexes and foreign keys of a table"
         }
       ]
     },
@@ -605,6 +723,12 @@
           "multiple": false,
           "description": "Force the operation to run when in production",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "db:wipe",
+          "description": "Drop all tables without running migrations (destroys data)"
         }
       ]
     },
@@ -756,7 +880,13 @@
         }
       ],
       "options": [],
-      "help": "If you would like to perform a content search against the documentation, you may call: php artisan docs -- search query here"
+      "help": "If you would like to perform a content search against the documentation, you may call: php artisan docs -- search query here",
+      "examples": [
+        {
+          "cmd": "docs eloquent",
+          "description": "Open a documentation page in the browser"
+        }
+      ]
     },
     {
       "name": "down",
@@ -827,6 +957,32 @@
           "multiple": false,
           "description": "The status code that should be used when returning the maintenance mode response",
           "default": "503"
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "down",
+          "description": "Put the application into maintenance mode (503 for every request)"
+        },
+        {
+          "cmd": "down --secret=\"my-bypass-phrase\"",
+          "description": "Visit /my-bypass-phrase once to get a cookie that bypasses maintenance mode"
+        },
+        {
+          "cmd": "down --with-secret",
+          "description": "Let Laravel create a random bypass secret and print it"
+        },
+        {
+          "cmd": "down --render=\"errors::503\"",
+          "description": "Pre-render a view so it can be served before the framework fully boots"
+        },
+        {
+          "cmd": "down --retry=60 --refresh=15",
+          "description": "Send Retry-After: 60 and ask browsers to refresh every 15 seconds"
+        },
+        {
+          "cmd": "down --redirect=/",
+          "description": "Redirect every request to a single path during maintenance"
         }
       ]
     },
@@ -899,6 +1055,16 @@
           "description": "Filename of the decrypted file",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "env:decrypt --key=base64:your-key-here",
+          "description": "Decrypt .env.encrypted back to .env (the key can also come from LARAVEL_ENV_ENCRYPTION_KEY)"
+        },
+        {
+          "cmd": "env:decrypt --env=staging --force",
+          "description": "Decrypt .env.staging.encrypted, overwriting an existing .env.staging"
+        }
       ]
     },
     {
@@ -962,6 +1128,16 @@
           "description": "Re-encrypt all values, overwriting the existing encrypted environment file",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "env:encrypt",
+          "description": "Encrypt .env to .env.encrypted and print the decryption key"
+        },
+        {
+          "cmd": "env:encrypt --env=staging",
+          "description": "Encrypt .env.staging instead"
+        }
       ]
     },
     {
@@ -1005,6 +1181,16 @@
           "description": "Output the events and listeners as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "event:list",
+          "description": "Every event with its listeners"
+        },
+        {
+          "cmd": "event:list --event=OrderShipped",
+          "description": "Only events matching the given name"
+        }
       ]
     },
     {
@@ -1042,7 +1228,13 @@
         }
       ],
       "help": "The help command displays help for a given command:\n\n artisan help list\n\nYou can also output the help in other formats by using the --format option:\n\n artisan help --format=xml list\n\nTo display the list of available commands, please use the list command.",
-      "source": "symfony/console"
+      "source": "symfony/console",
+      "examples": [
+        {
+          "cmd": "help migrate",
+          "description": "Show the usage, arguments and options of a command"
+        }
+      ]
     },
     {
       "name": "inspire",
@@ -1094,6 +1286,16 @@
           "multiple": false,
           "description": "Do not prompt to run pending migrations",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "install:api",
+          "description": "Create routes/api.php and install Laravel Sanctum"
+        },
+        {
+          "cmd": "install:api --passport",
+          "description": "Install Laravel Passport instead of Sanctum"
         }
       ]
     },
@@ -1185,6 +1387,16 @@
           "description": "Do not prompt to install Node dependencies",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "install:broadcasting",
+          "description": "Create routes/channels.php and set up broadcasting"
+        },
+        {
+          "cmd": "install:broadcasting --reverb",
+          "description": "Set up broadcasting with Laravel Reverb"
+        }
       ]
     },
     {
@@ -1212,6 +1424,16 @@
           "description": "Force the operation to run when in production",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "key:generate",
+          "description": "Set APP_KEY in .env (do this once per environment)"
+        },
+        {
+          "cmd": "key:generate --show",
+          "description": "Print a new key without touching .env"
+        }
       ]
     },
     {
@@ -1238,6 +1460,12 @@
           "multiple": false,
           "description": "Overwrite any existing files",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "lang:publish",
+          "description": "Create the lang directory with the default translation files"
         }
       ]
     },
@@ -1285,7 +1513,13 @@
         }
       ],
       "help": "The list command lists all commands:\n\n artisan list\n\nYou can also display the commands for a specific namespace:\n\n artisan list test\n\nYou can also output the information in other formats by using the --format option:\n\n artisan list --format=xml\n\nIt's also possible to get raw list of commands (useful for embedding command runner):\n\n artisan list --raw",
-      "source": "symfony/console"
+      "source": "symfony/console",
+      "examples": [
+        {
+          "cmd": "list make",
+          "description": "List the commands of one namespace"
+        }
+      ]
     },
     {
       "name": "make:cache-table",
@@ -1389,6 +1623,12 @@
           "description": "Create the class even if the class already exists",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:class Services/PaymentGateway",
+          "description": "Plain PHP class at app/Services/PaymentGateway.php"
+        }
       ]
     },
     {
@@ -1450,6 +1690,16 @@
           "multiple": false,
           "description": "Generate an accompanying PHPUnit test for the Console command",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:command SendEmails",
+          "description": "Console command in app/Console/Commands (auto-registered)"
+        },
+        {
+          "cmd": "make:command SendEmails --command=mail:send",
+          "description": "Set the terminal name used to call the command"
         }
       ]
     },
@@ -1530,6 +1780,16 @@
           "multiple": false,
           "description": "Generate an accompanying PHPUnit test for the Component",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:component Alert",
+          "description": "Class-based Blade component plus its view"
+        },
+        {
+          "cmd": "make:component forms.input --view",
+          "description": "Anonymous component: only resources/views/components/forms/input.blade.php"
         }
       ]
     },
@@ -1691,6 +1951,32 @@
           "description": "Generate an accompanying PHPUnit test for the Controller",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:controller PostController",
+          "description": "Empty controller in app/Http/Controllers"
+        },
+        {
+          "cmd": "make:controller PhotoController --resource --model=Photo",
+          "description": "Resource controller with route model binding type-hints for Photo"
+        },
+        {
+          "cmd": "make:controller PhotoController --model=Photo --resource --requests",
+          "description": "Resource controller plus StorePhotoRequest and UpdatePhotoRequest"
+        },
+        {
+          "cmd": "make:controller Api/PostController --api",
+          "description": "API resource controller without create and edit, in a subfolder"
+        },
+        {
+          "cmd": "make:controller ProvisionServer --invokable",
+          "description": "Single-action controller with __invoke()"
+        },
+        {
+          "cmd": "make:controller ProfileController --singleton",
+          "description": "Singleton resource controller (show, edit, update)"
+        }
       ]
     },
     {
@@ -1735,6 +2021,16 @@
           "description": "Create the enum even if the enum already exists",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:enum OrderStatus --string",
+          "description": "String-backed enum"
+        },
+        {
+          "cmd": "make:enum Priority --int",
+          "description": "Integer-backed enum"
+        }
       ]
     },
     {
@@ -1760,6 +2056,12 @@
           "multiple": false,
           "description": "Create the class even if the event already exists",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:event OrderShipped",
+          "description": "Event class in app/Events"
         }
       ]
     },
@@ -1830,6 +2132,12 @@
           "multiple": false,
           "description": "The name of the model",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:factory PostFactory --model=Post",
+          "description": "Factory bound to the Post model"
         }
       ]
     },
@@ -1927,6 +2235,20 @@
           "multiple": false,
           "description": "Generate an accompanying PHPUnit test for the Job",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:job ProcessPodcast",
+          "description": "Queued job class in app/Jobs"
+        },
+        {
+          "cmd": "make:job ImportCsv --batched",
+          "description": "Job that uses the Batchable trait for Bus::batch()"
+        },
+        {
+          "cmd": "make:job SyncInventory --sync",
+          "description": "Job that runs synchronously instead of being queued"
         }
       ]
     },
@@ -2052,6 +2374,16 @@
           "description": "Generate an accompanying PHPUnit test for the Listener",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:listener SendShipmentNotification --event=OrderShipped",
+          "description": "Listener whose handle() is type-hinted with the event"
+        },
+        {
+          "cmd": "make:listener SendShipmentNotification --event=OrderShipped --queued",
+          "description": "Queued listener (implements ShouldQueue)"
+        }
       ]
     },
     {
@@ -2123,6 +2455,16 @@
           "description": "Generate an accompanying PHPUnit test for the Mailable",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:mail OrderShipped",
+          "description": "Mailable class in app/Mail"
+        },
+        {
+          "cmd": "make:mail OrderShipped --markdown=mail.orders.shipped",
+          "description": "Mailable plus a Markdown view at resources/views/mail/orders/shipped.blade.php"
+        }
       ]
     },
     {
@@ -2166,6 +2508,12 @@
           "multiple": false,
           "description": "Generate an accompanying PHPUnit test for the Middleware",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:middleware EnsureTokenIsValid",
+          "description": "Middleware class in app/Http/Middleware; register it in bootstrap/app.php"
         }
       ]
     },
@@ -2228,6 +2576,20 @@
           "multiple": false,
           "description": "Output the full path of the migration (Deprecated)",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:migration create_flights_table",
+          "description": "New table migration; the table name is guessed from the migration name"
+        },
+        {
+          "cmd": "make:migration add_votes_to_users_table --table=users",
+          "description": "Migration that modifies an existing table"
+        },
+        {
+          "cmd": "make:migration create_orders_table --create=orders",
+          "description": "Explicitly name the table to create"
         }
       ]
     },
@@ -2381,6 +2743,32 @@
           "description": "Generate an accompanying PHPUnit test for the Model",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:model Post -mcr",
+          "description": "Model plus migration and a resource controller"
+        },
+        {
+          "cmd": "make:model Post -mfs",
+          "description": "Model plus migration, factory and seeder"
+        },
+        {
+          "cmd": "make:model Post --all",
+          "description": "Migration, seeder, factory, policy, resource controller and form requests in one go"
+        },
+        {
+          "cmd": "make:model Comment -mc --api",
+          "description": "Model, migration and an API resource controller (no create/edit methods)"
+        },
+        {
+          "cmd": "make:model Post -m --pest",
+          "description": "Model and migration with a Pest feature test"
+        },
+        {
+          "cmd": "make:model RoleUser --pivot",
+          "description": "Custom intermediate (pivot) table model"
+        }
       ]
     },
     {
@@ -2443,6 +2831,16 @@
           "description": "Generate an accompanying PHPUnit test for the Notification",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:notification InvoicePaid",
+          "description": "Notification class in app/Notifications"
+        },
+        {
+          "cmd": "make:notification InvoicePaid --markdown=mail.invoice.paid",
+          "description": "Notification with a Markdown mail template"
+        }
       ]
     },
     {
@@ -2485,6 +2883,12 @@
           "multiple": false,
           "description": "The model that the observer applies to",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:observer UserObserver --model=User",
+          "description": "Observer with created, updated, deleted, restored and forceDeleted methods"
         }
       ]
     },
@@ -2530,6 +2934,12 @@
           "description": "The guard that the policy relies on",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:policy PostPolicy --model=Post",
+          "description": "Policy with viewAny, view, create, update, delete, restore and forceDelete stubs"
+        }
       ]
     },
     {
@@ -2556,6 +2966,12 @@
           "description": "Create the class even if the provider already exists",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:provider BillingServiceProvider",
+          "description": "Service provider; it is added to bootstrap/providers.php for you"
+        }
       ]
     },
     {
@@ -2580,7 +2996,13 @@
       "description": "Create a migration for the queue jobs database table",
       "usage": "php artisan make:queue-table",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "make:queue-table",
+          "description": "Migration for the jobs table (the default skeleton already ships one)"
+        }
+      ]
     },
     {
       "name": "make:request",
@@ -2605,6 +3027,12 @@
           "multiple": false,
           "description": "Create the class even if the request already exists",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:request StorePostRequest",
+          "description": "Form request class with authorize() and rules()"
         }
       ]
     },
@@ -2650,6 +3078,20 @@
           "description": "Create a resource collection",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "make:resource UserResource",
+          "description": "API resource that transforms a single model"
+        },
+        {
+          "cmd": "make:resource UserCollection",
+          "description": "Names ending in Collection create a resource collection"
+        },
+        {
+          "cmd": "make:resource User --collection",
+          "description": "Force a resource collection for any name"
+        }
       ]
     },
     {
@@ -2684,6 +3126,12 @@
           "multiple": false,
           "description": "Generate an implicit rule",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:rule Uppercase",
+          "description": "Validation rule class implementing ValidationRule"
         }
       ]
     },
@@ -2727,7 +3175,13 @@
           "default": null
         }
       ],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "make:seeder UserSeeder",
+          "description": "Seeder in database/seeders; call it from DatabaseSeeder or with db:seed --class"
+        }
+      ]
     },
     {
       "name": "make:session-table",
@@ -2787,6 +3241,20 @@
           "multiple": false,
           "description": "Create a PHPUnit test",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:test UserTest",
+          "description": "Feature test in tests/Feature"
+        },
+        {
+          "cmd": "make:test UserTest --unit",
+          "description": "Unit test in tests/Unit"
+        },
+        {
+          "cmd": "make:test UserTest --pest",
+          "description": "Pest-style test instead of a PHPUnit class"
         }
       ]
     },
@@ -2875,6 +3343,12 @@
           "multiple": false,
           "description": "Generate an accompanying PHPUnit test for the View",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "make:view users.index",
+          "description": "Blade view at resources/views/users/index.blade.php"
         }
       ]
     },
@@ -2993,6 +3467,32 @@
           "description": "Do not run the command if another instance of the command is already running",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate",
+          "description": "Run all pending migrations"
+        },
+        {
+          "cmd": "migrate --force",
+          "description": "Run in production without the confirmation prompt (deploy scripts)"
+        },
+        {
+          "cmd": "migrate --pretend",
+          "description": "Print the SQL that would run, without running it"
+        },
+        {
+          "cmd": "migrate --seed",
+          "description": "Migrate, then run the database seeder"
+        },
+        {
+          "cmd": "migrate --step",
+          "description": "Put each migration in its own batch so you can roll back one at a time"
+        },
+        {
+          "cmd": "migrate --isolated",
+          "description": "Take an atomic lock so only one server migrates at a time"
+        }
       ]
     },
     {
@@ -3101,6 +3601,20 @@
           "description": "Force the migrations to be run so they can be rolled back individually",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate:fresh",
+          "description": "Drop every table and run all migrations from scratch (destroys data)"
+        },
+        {
+          "cmd": "migrate:fresh --seed",
+          "description": "Rebuild the database and seed it, the classic local reset"
+        },
+        {
+          "cmd": "migrate:fresh --seed --seeder=DemoSeeder",
+          "description": "Rebuild and run a specific seeder"
+        }
       ]
     },
     {
@@ -3191,6 +3705,16 @@
           "description": "The number of migrations to be reverted & re-run",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate:refresh --seed",
+          "description": "Roll back every migration, migrate again and seed (destroys data)"
+        },
+        {
+          "cmd": "migrate:refresh --step=5",
+          "description": "Roll back and re-run only the last five migrations"
+        }
       ]
     },
     {
@@ -3244,6 +3768,12 @@
           "multiple": false,
           "description": "Dump the SQL queries that would be run",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate:reset",
+          "description": "Roll back every migration"
         }
       ]
     },
@@ -3317,6 +3847,24 @@
           "description": "The batch of migrations (identified by their batch number) to be reverted",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate:rollback",
+          "description": "Roll back the last batch of migrations"
+        },
+        {
+          "cmd": "migrate:rollback --step=3",
+          "description": "Roll back the last three migrations"
+        },
+        {
+          "cmd": "migrate:rollback --batch=3",
+          "description": "Roll back a specific batch"
+        },
+        {
+          "cmd": "migrate:rollback --pretend",
+          "description": "Show the SQL a rollback would run"
+        }
       ]
     },
     {
@@ -3361,6 +3909,16 @@
           "multiple": false,
           "description": "Indicate any provided migration file paths are pre-resolved absolute paths",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "migrate:status",
+          "description": "Show which migrations have run and their batch"
+        },
+        {
+          "cmd": "migrate:status --pending",
+          "description": "List only migrations that have not run yet"
         }
       ]
     },
@@ -3416,6 +3974,20 @@
           "description": "Display the number of prunable records found instead of deleting them",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "model:prune",
+          "description": "Delete records of models using Prunable or MassPrunable (schedule it daily)"
+        },
+        {
+          "cmd": "model:prune --pretend",
+          "description": "Report how many records would be pruned"
+        },
+        {
+          "cmd": "model:prune --model=\"App\\Models\\Flight\"",
+          "description": "Prune a single model"
+        }
       ]
     },
     {
@@ -3451,6 +4023,12 @@
           "description": "Output the model as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "model:show User",
+          "description": "Attributes, casts, relations, events and observers of a model"
+        }
       ]
     },
     {
@@ -3469,6 +4047,16 @@
           "description": "Do not run the commands matching the key or name",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "optimize",
+          "description": "Cache config, events, routes and views in one step; run it on deploy"
+        },
+        {
+          "cmd": "optimize --except=routes",
+          "description": "Skip one of the tasks (config, events, routes, views)"
+        }
       ]
     },
     {
@@ -3486,6 +4074,12 @@
           "multiple": false,
           "description": "The commands to skip",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "optimize:clear",
+          "description": "Clear the config, cache, compiled, events, routes and views caches"
         }
       ]
     },
@@ -3559,7 +4153,25 @@
           "default": "3600"
         }
       ],
-      "source": "laravel/pail"
+      "source": "laravel/pail",
+      "examples": [
+        {
+          "cmd": "pail",
+          "description": "Tail your application logs in real time"
+        },
+        {
+          "cmd": "pail --filter=\"QueryException\"",
+          "description": "Only show entries that contain the given text"
+        },
+        {
+          "cmd": "pail --level=error",
+          "description": "Only show entries of a given log level"
+        },
+        {
+          "cmd": "pail --user=1",
+          "description": "Only show entries written while user 1 was authenticated"
+        }
+      ]
     },
     {
       "name": "queue:clear",
@@ -3594,6 +4206,12 @@
           "description": "Force the operation to run when in production",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:clear redis --queue=emails",
+          "description": "Delete all pending jobs from the emails queue on redis"
+        }
       ]
     },
     {
@@ -3620,6 +4238,12 @@
           "multiple": false,
           "description": "Output the failed jobs as JSON",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:failed",
+          "description": "List failed jobs with their IDs"
         }
       ]
     },
@@ -3648,6 +4272,16 @@
           "description": "Flush all of the failed jobs for the specified queue",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:flush",
+          "description": "Delete all failed jobs"
+        },
+        {
+          "cmd": "queue:flush --hours=48",
+          "description": "Delete failed jobs older than 48 hours"
+        }
       ]
     },
     {
@@ -3664,7 +4298,13 @@
           "default": null
         }
       ],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "queue:forget ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece",
+          "description": "Delete a single failed job"
+        }
+      ]
     },
     {
       "name": "queue:listen",
@@ -3771,6 +4411,12 @@
           "description": "The number of times to attempt a job before logging it failed",
           "default": "1"
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:listen",
+          "description": "Like queue:work but reloads your code for every job: slower, fine for local development"
+        }
       ]
     },
     {
@@ -3806,6 +4452,12 @@
           "description": "Output the queue size as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:monitor redis:default,redis:deployments --max=100",
+          "description": "Dispatch QueueBusy when a queue holds more than 100 jobs"
+        }
       ]
     },
     {
@@ -3831,6 +4483,12 @@
           "multiple": false,
           "description": "Pause job processing for all queues on all connections",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:pause redis:emails",
+          "description": "Workers stop taking jobs from the emails queue on redis (format connection:queue)"
         }
       ]
     },
@@ -3868,6 +4526,12 @@
           "description": "The number of hours to retain cancelled batch data",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:prune-batches --hours=48 --unfinished=72",
+          "description": "Prune finished batches older than 48 h and unfinished ones older than 72 h"
+        }
       ]
     },
     {
@@ -3886,6 +4550,12 @@
           "description": "The number of hours to retain failed jobs data",
           "default": "24"
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:prune-failed --hours=48",
+          "description": "Prune failed job records older than 48 hours"
+        }
       ]
     },
     {
@@ -3894,7 +4564,13 @@
       "description": "Restart queue worker daemons after their current job",
       "usage": "php artisan queue:restart",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "queue:restart",
+          "description": "Gracefully restart workers after their current job; run on every deploy"
+        }
+      ]
     },
     {
       "name": "queue:resume",
@@ -3919,6 +4595,12 @@
           "multiple": false,
           "description": "Resume job processing for all queues on all connections",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:resume redis:emails",
+          "description": "Resume a paused queue"
         }
       ]
     },
@@ -3954,6 +4636,24 @@
           "multiple": true,
           "description": "Range of job IDs (numeric) to be retried (e.g. 1-5)",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:retry all",
+          "description": "Push every failed job back onto its queue"
+        },
+        {
+          "cmd": "queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece",
+          "description": "Retry one failed job by its ID"
+        },
+        {
+          "cmd": "queue:retry --queue=emails",
+          "description": "Retry all failed jobs from one queue"
+        },
+        {
+          "cmd": "queue:retry --range=1-5",
+          "description": "Retry failed jobs by numeric ID range"
         }
       ]
     },
@@ -4151,6 +4851,36 @@
           "description": "Output the queue worker information as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "queue:work",
+          "description": "Process jobs on the default connection and queue"
+        },
+        {
+          "cmd": "queue:work redis --queue=high,default",
+          "description": "Use the redis connection and empty the high queue before default"
+        },
+        {
+          "cmd": "queue:work --tries=3 --backoff=10 --timeout=90",
+          "description": "Retry failed jobs up to 3 times, 10 s apart, killing any job running over 90 s"
+        },
+        {
+          "cmd": "queue:work --stop-when-empty",
+          "description": "Exit once the queue is empty (cron, CI or shared hosting)"
+        },
+        {
+          "cmd": "queue:work --max-jobs=1000 --max-time=3600",
+          "description": "Exit after 1000 jobs or one hour so Supervisor restarts a fresh worker"
+        },
+        {
+          "cmd": "queue:work --once",
+          "description": "Process a single job and exit"
+        },
+        {
+          "cmd": "queue:work --memory=256 --sleep=3",
+          "description": "Restart above 256 MB and poll every 3 s when idle"
+        }
       ]
     },
     {
@@ -4177,7 +4907,13 @@
       "description": "Create a route cache file for faster route registration",
       "usage": "php artisan route:cache",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "route:cache",
+          "description": "Cache route registration for faster boot in production"
+        }
+      ]
     },
     {
       "name": "route:clear",
@@ -4185,7 +4921,13 @@
       "description": "Remove the route cache file",
       "usage": "php artisan route:clear",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "route:clear",
+          "description": "Remove the route cache"
+        }
+      ]
     },
     {
       "name": "route:list",
@@ -4302,6 +5044,32 @@
           "description": "Only display routes defined by vendor packages",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "route:list",
+          "description": "Every registered route with method, URI, name and action"
+        },
+        {
+          "cmd": "route:list --path=api",
+          "description": "Only routes whose URI matches api"
+        },
+        {
+          "cmd": "route:list --except-vendor",
+          "description": "Hide routes registered by packages"
+        },
+        {
+          "cmd": "route:list --method=POST",
+          "description": "Filter by HTTP method"
+        },
+        {
+          "cmd": "route:list --name=admin",
+          "description": "Filter by route name"
+        },
+        {
+          "cmd": "route:list -v",
+          "description": "Also show the middleware of each route"
+        }
       ]
     },
     {
@@ -4318,7 +5086,13 @@
       "description": "Interrupt the current schedule run",
       "usage": "php artisan schedule:interrupt",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "schedule:interrupt",
+          "description": "Stop an in-progress schedule:run; add it to deploys when you use sub-minute tasks"
+        }
+      ]
     },
     {
       "name": "schedule:list",
@@ -4363,6 +5137,16 @@
           "description": "Output the scheduled tasks as JSON",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "schedule:list",
+          "description": "List scheduled tasks and when they run next"
+        },
+        {
+          "cmd": "schedule:list --next",
+          "description": "Sort tasks by their next due date"
+        }
       ]
     },
     {
@@ -4397,6 +5181,12 @@
           "description": "Do not output message indicating that no jobs were ready to run",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "schedule:run",
+          "description": "Run due tasks once; call it from cron: * * * * * cd /path-to-app && php artisan schedule:run >> /dev/null 2>&1"
+        }
       ]
     },
     {
@@ -4414,6 +5204,16 @@
           "multiple": false,
           "description": "The name of the scheduled command to run",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "schedule:test",
+          "description": "Pick a scheduled task from a list and run it now"
+        },
+        {
+          "cmd": "schedule:test --name=\"emails:send\"",
+          "description": "Run the scheduled task with that name"
         }
       ]
     },
@@ -4441,6 +5241,12 @@
           "multiple": false,
           "description": "Do not output message indicating that no jobs were ready to run",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "schedule:work",
+          "description": "Run the scheduler every minute in the foreground; use it locally instead of cron"
         }
       ]
     },
@@ -4487,6 +5293,16 @@
           "description": "Dump the schema without the migration data",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "schema:dump",
+          "description": "Dump the current schema to database/schema so fresh migrations start from it"
+        },
+        {
+          "cmd": "schema:dump --prune",
+          "description": "Dump the schema and delete the existing migration files"
+        }
       ]
     },
     {
@@ -4532,6 +5348,20 @@
           "description": "Do not reload the development server on .env file changes",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "serve",
+          "description": "Start the PHP development server on http://127.0.0.1:8000"
+        },
+        {
+          "cmd": "serve --port=8080",
+          "description": "Use a different port"
+        },
+        {
+          "cmd": "serve --host=0.0.0.0 --port=8000",
+          "description": "Listen on all interfaces so phones and other devices on your network can reach it"
+        }
       ]
     },
     {
@@ -4567,6 +5397,16 @@
           "description": "Recreate existing symbolic links",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "storage:link",
+          "description": "Create the public/storage symlink to storage/app/public"
+        },
+        {
+          "cmd": "storage:link --relative",
+          "description": "Use a relative symlink (requires composer require symfony/filesystem)"
+        }
       ]
     },
     {
@@ -4601,6 +5441,12 @@
           "multiple": false,
           "description": "Overwrite any existing files",
           "default": null
+        }
+      ],
+      "examples": [
+        {
+          "cmd": "stub:publish",
+          "description": "Copy the make:* stubs to stubs/ so you can customise generated files"
         }
       ]
     },
@@ -4702,7 +5548,25 @@
           "default": null
         }
       ],
-      "source": "nunomaduro/collision"
+      "source": "nunomaduro/collision",
+      "examples": [
+        {
+          "cmd": "test",
+          "description": "Run the test suite with Laravel's test runner output"
+        },
+        {
+          "cmd": "test --parallel",
+          "description": "Run tests in parallel processes"
+        },
+        {
+          "cmd": "test --coverage --min=80",
+          "description": "Collect coverage and fail below 80% (needs Xdebug or PCOV)"
+        },
+        {
+          "cmd": "test --profile",
+          "description": "List the ten slowest tests"
+        }
+      ]
     },
     {
       "name": "tinker",
@@ -4729,7 +5593,17 @@
           "default": null
         }
       ],
-      "source": "laravel/tinker"
+      "source": "laravel/tinker",
+      "examples": [
+        {
+          "cmd": "tinker",
+          "description": "Open an interactive REPL with your application booted"
+        },
+        {
+          "cmd": "tinker --execute=\"dump(config('app.env'))\"",
+          "description": "Run a single expression and exit"
+        }
+      ]
     },
     {
       "name": "up",
@@ -4737,7 +5611,13 @@
       "description": "Bring the application out of maintenance mode",
       "usage": "php artisan up",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "up",
+          "description": "Bring the application out of maintenance mode"
+        }
+      ]
     },
     {
       "name": "vendor:publish",
@@ -4791,6 +5671,20 @@
           "description": "One or many tags that have assets you want to publish",
           "default": null
         }
+      ],
+      "examples": [
+        {
+          "cmd": "vendor:publish",
+          "description": "Pick a provider or tag to publish from a list"
+        },
+        {
+          "cmd": "vendor:publish --tag=laravel-errors",
+          "description": "Publish the framework error views to resources/views/errors"
+        },
+        {
+          "cmd": "vendor:publish --provider=\"Vendor\\Package\\PackageServiceProvider\"",
+          "description": "Publish everything a package's service provider offers"
+        }
       ]
     },
     {
@@ -4799,7 +5693,13 @@
       "description": "Compile all of the application's Blade templates",
       "usage": "php artisan view:cache",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "view:cache",
+          "description": "Pre-compile all Blade templates"
+        }
+      ]
     },
     {
       "name": "view:clear",
@@ -4807,7 +5707,13 @@
       "description": "Clear all compiled view files",
       "usage": "php artisan view:clear",
       "arguments": [],
-      "options": []
+      "options": [],
+      "examples": [
+        {
+          "cmd": "view:clear",
+          "description": "Delete compiled Blade templates"
+        }
+      ]
     }
   ]
 }
