@@ -813,3 +813,66 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Print: a compact, ink-friendly sheet of whatever is currently listed. */
+@media print {
+  [data-theme] {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #fff;
+    --code-bg: #fff;
+    --border: #ccc;
+    --border-strong: #999;
+    --text: #000;
+    --muted: #333;
+    --accent-text: #00614a;
+    --shadow: none;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .search-box,
+  .chips,
+  .lead,
+  .result-summary,
+  .copy-button,
+  .toast,
+  .skip-link,
+  .details summary::before {
+    display: none !important;
+  }
+
+  .hero {
+    padding: 0 0 8px;
+    text-align: left;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 18pt;
+  }
+
+  .grid {
+    display: block;
+    columns: 2;
+    column-gap: 16px;
+  }
+
+  .card {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+
+  .group-title {
+    break-after: avoid;
+  }
+
+  .site-footer {
+    padding: 8px 0 0;
+  }
+}
