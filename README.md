@@ -4,6 +4,7 @@ A fast, searchable cheat sheet for **every built-in Artisan command** of a fresh
 
 **Live demo:** https://asimcreative.github.io/laravel-artisan-cheatsheet/
 
+[![CI](https://github.com/asimcreative/laravel-artisan-cheatsheet/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-artisan-cheatsheet/actions/workflows/ci.yml)
 ![Searching for "migrate" in the cheat sheet](assets/screenshot.png)
 
 ## Features
