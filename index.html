@@ -12,6 +12,84 @@
   <meta property="og:title" content="Laravel Artisan Cheat Sheet">
   <meta property="og:description" content="Every built-in Laravel 13 Artisan command with options and copy-ready examples.">
   <meta property="og:url" content="https://asimcreative.github.io/laravel-artisan-cheatsheet/">
+  <meta property="og:image" content="https://asimcreative.github.io/laravel-artisan-cheatsheet/assets/screenshot.png">
+  <meta property="og:image:alt" content="Laravel Artisan Cheat Sheet showing search results for migrate">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Laravel Artisan Cheat Sheet",
+  "description": "Every built-in Artisan command of a fresh Laravel 13 application with arguments, options and copy-ready examples.",
+  "url": "https://asimcreative.github.io/laravel-artisan-cheatsheet/",
+  "image": "https://asimcreative.github.io/laravel-artisan-cheatsheet/assets/screenshot.png",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "about": [
+    "Laravel",
+    "Artisan",
+    "PHP"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": [
+      "https://github.com/asimcreative",
+      "https://www.linkedin.com/in/asimcreative"
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many Artisan commands does Laravel 13 have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fresh Laravel 13.47 application has 123 visible Artisan commands, including tinker, pail and test, which ship with the skeleton as packages. This cheat sheet lists all of them, read from php artisan list --format=json."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create a model with a migration and a controller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run php artisan make:model Post -mcr for a model, a migration and a resource controller. Use -mfs for a migration, factory and seeder, or --all to also create a policy and form requests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reset the database and run the seeders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run php artisan migrate:fresh --seed. It drops every table, runs all migrations from scratch and then seeds the database, so only use it where losing the data is fine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the cheat sheet work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The command data ships as a plain script, so you can open index.html straight from disk without a server or an internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It is free and open source under the MIT license, with no tracking and nothing loaded from the network."
+      }
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     // Apply the saved or preferred theme before first paint.
@@ -68,12 +146,41 @@
     </section>
 
     <section class="wrap global-options" id="global-options" aria-labelledby="global-title"></section>
+    <section class="wrap about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <h2 id="about-title">About this cheat sheet</h2>
+        <p>Laravel Artisan Cheat Sheet is a free, open-source reference for Laravel developers that lists every built-in Artisan command of a fresh Laravel 13 application, with its arguments, options and copy-ready examples. It is built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>, and every example is checked against the real command definition by the test suite.</p>
+      </div>
+      <h2 class="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>How many Artisan commands does Laravel 13 have?</h3>
+          <p>A fresh Laravel 13.47 application has 123 visible Artisan commands, including <code>tinker</code>, <code>pail</code> and <code>test</code>, which ship with the skeleton as packages. This cheat sheet lists all of them, read from <code>php artisan list --format=json</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I create a model with a migration and a controller?</h3>
+          <p>Run <code>php artisan make:model Post -mcr</code> for a model, a migration and a resource controller. Use <code>-mfs</code> for a migration, factory and seeder, or <code>--all</code> to also create a policy and form requests.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I reset the database and run the seeders?</h3>
+          <p>Run <code>php artisan migrate:fresh --seed</code>. It drops every table, runs all migrations from scratch and then seeds the database, so only use it where losing the data is fine.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the cheat sheet work offline?</h3>
+          <p>Yes. The command data ships as a plain script, so you can open <code>index.html</code> straight from disk without a server or an internet connection.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it free to use?</h3>
+          <p>Yes. It is free and open source under the MIT license, with no tracking and nothing loaded from the network.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-row">
       <p>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>. Open source under the MIT license.</p>
-      <p class="footer-dim">Not affiliated with Laravel. Command data comes from <code>php artisan list --format=json</code>.</p>
+      <p class="footer-dim">Not affiliated with Laravel. Command data comes from <code><code>php artisan list --format=json</code></code>.</p>
     </div>
   </footer>
 

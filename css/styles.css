@@ -6,7 +6,6 @@
   --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
   --radius: 12px;
   --radius-sm: 8px;
-  --max: 1180px;
 }
 
 [data-theme="dark"] {
@@ -111,9 +110,7 @@ button {
 
 .wrap {
   width: 100%;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 20px;
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 .visually-hidden {
@@ -280,8 +277,6 @@ button {
 
 .search-box {
   position: relative;
-  max-width: 760px;
-  margin: 0 auto;
 }
 
 .search-box input {
@@ -345,8 +340,7 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: 22px auto 0;
-  max-width: 900px;
+  margin: 22px 0 0;
 }
 
 .chip {
@@ -725,6 +719,58 @@ button {
 }
 
 
+/* About and FAQ */
+
+.about {
+  padding-bottom: 48px;
+}
+
+.about h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.about-intro {
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.about-intro p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.about .faq-title {
+  margin-top: 32px;
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.faq-item {
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
 /* Footer and toast */
 
 .site-footer {
@@ -795,9 +841,9 @@ button {
   .chips {
     flex-wrap: nowrap;
     justify-content: flex-start;
-    margin-left: -20px;
-    margin-right: -20px;
-    padding: 0 20px 4px;
+    margin-left: calc(-1 * clamp(16px, 3vw, 48px));
+    margin-right: calc(-1 * clamp(16px, 3vw, 48px));
+    padding: 0 clamp(16px, 3vw, 48px) 4px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -842,6 +888,7 @@ button {
   .copy-button,
   .toast,
   .skip-link,
+  .about,
   .details summary::before {
     display: none !important;
   }
