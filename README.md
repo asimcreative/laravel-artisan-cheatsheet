@@ -1,11 +1,12 @@
-# Laravel Artisan Cheat Sheet
+# Laravel Artisan Cheat Sheet: every built-in Artisan command, searchable
 
-A fast, searchable cheat sheet for **every built-in Artisan command** of a fresh Laravel 13 application, with arguments, options and copy-ready examples. Plain HTML, CSS and JavaScript: no build step, no dependencies, and it works offline.
+Laravel Artisan Cheat Sheet is a free, open-source reference for Laravel developers that lists **every built-in Artisan command** of a fresh Laravel 13 application, with arguments, options and copy-ready examples. Plain HTML, CSS and JavaScript: no build step, no dependencies, and it works offline. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-**Live demo:** https://asimcreative.github.io/laravel-artisan-cheatsheet/
+**Live demo:** https://asimcreative.github.io/laravel-artisan-cheatsheet/ · Run it locally: `git clone https://github.com/asimcreative/laravel-artisan-cheatsheet.git`, then open `index.html`
 
 [![CI](https://github.com/asimcreative/laravel-artisan-cheatsheet/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-artisan-cheatsheet/actions/workflows/ci.yml)
-![Searching for "migrate" in the cheat sheet](assets/screenshot.png)
+
+![Laravel Artisan Cheat Sheet searching for "migrate", with category filters and command cards](assets/screenshot.png)
 
 ## Features
 
@@ -20,6 +21,28 @@ A fast, searchable cheat sheet for **every built-in Artisan command** of a fresh
 - **Deep links** to a command, a search or a category.
 - **Printable:** print the page (or a filtered view such as `#cat=queue`) for a two-column paper cheat sheet.
 - **Works offline:** open `index.html` straight from disk. The data is also shipped as a classic script, so nothing has to be fetched.
+
+## FAQ
+
+### How many Artisan commands does Laravel 13 have?
+
+A fresh Laravel 13.47 application has 123 visible Artisan commands, including `tinker`, `pail` and `test`, which ship with the skeleton as packages. The cheat sheet lists all of them, read from `php artisan list --format=json`.
+
+### How do I create a model with a migration and a controller?
+
+Run `php artisan make:model Post -mcr` for a model, a migration and a resource controller. Use `-mfs` for a migration, factory and seeder, or `--all` to also create a policy and form requests.
+
+### How do I reset the database and run the seeders?
+
+Run `php artisan migrate:fresh --seed`. It drops every table, runs all migrations from scratch and then seeds the database, so only use it where losing the data is fine.
+
+### Does it work offline?
+
+Yes. The command data ships as a plain script (`data/commands.js`), so you can open `index.html` straight from disk without a server or an internet connection.
+
+### Can I use it for a newer Laravel release?
+
+Yes. Run `node scripts/extract.mjs --app=<path>` against a fresh Laravel application to rebuild the data, then `npm test` (see [Regenerate it for a newer Laravel release](#regenerate-it-for-a-newer-laravel-release)).
 
 ## Keyboard shortcuts
 
