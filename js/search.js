@@ -72,6 +72,9 @@
 
   function optionMatches(command, token) {
     var options = command.options || [];
+    // "--path=database/migrations": match the option, ignore the value.
+    var equals = token.indexOf('=');
+    if (token.slice(0, 2) === '--' && equals > 2) token = token.slice(0, equals);
     // "-mcr": a cluster of single letter shortcuts, all of which must exist.
     if (/^-[a-z]{2,}$/i.test(token)) {
       var letters = token.slice(1).split('');
