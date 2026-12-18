@@ -72,6 +72,29 @@ test('long options and shortcut clusters match commands that define them', () =>
   assert.ok(names('--path').includes('route:list'));
 });
 
+test('options with a value, as in --path=..., match the option', () => {
+  assert.equal(first('migrate --path=database/migrations/2026_01_01_000000_create_posts_table.php'), 'migrate');
+  assert.equal(first('queue:work --queue=high,default'), 'queue:work');
+  assert.ok(names('--step=1').includes('migrate'));
+  assert.ok(!names('route:list --seed=1').includes('route:list'), 'the option name must still exist');
+});
+
+test('every example finds its own command when pasted into search', () => {
+  const examples = readJson('data/examples.json');
+  const { globalOptions } = readJson('data/commands.json');
+  const globals = new Set(globalOptions.flatMap((option) => [option.name, ...(option.shortcut ?? '').split('|')]).filter(Boolean));
+  let checked = 0;
+  for (const [name, list] of Object.entries(examples)) {
+    for (const example of list) {
+      // Global options (-v, --env, ...) are not part of a command's own options.
+      if (example.cmd.split(/\s+/).some((token) => globals.has(token.split('=')[0]))) continue;
+      assert.ok(names(`php artisan ${example.cmd}`).includes(name), `"${example.cmd}" does not find ${name}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 150, `only ${checked} examples checked`);
+});
+
 test('all tokens must match', () => {
   assert.equal(first('queue work'), 'queue:work');
   assert.deepEqual(names('queue zzzzqqq'), []);

@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## Unreleased
+
+- Fixed: pasting a command with an option value, such as `php artisan migrate --path=database/migrations` or `queue:work --queue=high,default`, into the search box found nothing, because `--path=...` was compared with the option name as a whole. The value after `=` is now ignored for matching. 54 of the 181 examples on the page could not be found this way; a new test checks that every example finds its own command (except the one that uses a global option).
+
 ## 1.0.0 - 2026-12-16
 
 First release.
