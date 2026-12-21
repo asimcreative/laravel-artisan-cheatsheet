@@ -1,6 +1,6 @@
 {
   "name": "laravel-artisan-cheatsheet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A fast, searchable, offline cheat sheet for every built-in Laravel Artisan command.",
   "private": true,
   "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
