@@ -70,11 +70,15 @@
     return Math.max(1, Math.min(score, 300));
   }
 
+  /** "--path=database/migrations" -> "--path": match the option, ignore the value. */
+  function optionName(token) {
+    var equals = token.indexOf('=');
+    return token.slice(0, 2) === '--' && equals > 2 ? token.slice(0, equals) : token;
+  }
+
   function optionMatches(command, token) {
     var options = command.options || [];
-    // "--path=database/migrations": match the option, ignore the value.
-    var equals = token.indexOf('=');
-    if (token.slice(0, 2) === '--' && equals > 2) token = token.slice(0, equals);
+    token = optionName(token);
     // "-mcr": a cluster of single letter shortcuts, all of which must exist.
     if (/^-[a-z]{2,}$/i.test(token)) {
       var letters = token.slice(1).split('');
@@ -149,9 +153,19 @@
     return total;
   }
 
+  /** True for an option every command accepts, such as --env=testing, -n or -vvv. */
+  function isGlobalOption(token, globalOptions) {
+    var name = optionName(token);
+    return globalOptions.some(function (option) {
+      return name === option.name.toLowerCase() || (option.shortcut || '').toLowerCase().split('|').indexOf(name) !== -1;
+    });
+  }
+
   /**
    * Filters and ranks commands.
-   *   options.category  limit to one category id ("all" or empty for every category)
+   *   options.category       limit to one category id ("all" or empty for every category)
+   *   options.globalOptions  options every command accepts; next to other
+   *                          words they do not narrow the search
    * An empty query keeps the original order.
    */
   function search(commands, query, options) {
@@ -160,6 +174,11 @@
       return !category || category === 'all' || command.category === category;
     });
     var tokens = tokenize(query);
+    var globalOptions = (options && options.globalOptions) || [];
+    var specific = tokens.filter(function (token) {
+      return token.charAt(0) !== '-' || !isGlobalOption(token, globalOptions);
+    });
+    if (specific.length) tokens = specific;
     if (!tokens.length) return pool.slice();
 
     return pool

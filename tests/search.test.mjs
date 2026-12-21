@@ -5,9 +5,9 @@ import { readJson } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const Search = require('../js/search.js');
-const { commands } = readJson('data/commands.json');
+const { commands, globalOptions } = readJson('data/commands.json');
 
-const names = (query, options) => Search.search(commands, query, options).map((command) => command.name);
+const names = (query, options) => Search.search(commands, query, { globalOptions, ...options }).map((command) => command.name);
 const first = (query, options) => names(query, options)[0];
 
 test('tokenize lowercases and drops a php artisan prefix', () => {
@@ -79,20 +79,26 @@ test('options with a value, as in --path=..., match the option', () => {
   assert.ok(!names('route:list --seed=1').includes('route:list'), 'the option name must still exist');
 });
 
+test('options that every command accepts do not hide the command', () => {
+  assert.equal(first('php artisan migrate --env=testing'), 'migrate');
+  assert.equal(first('migrate --force -n'), 'migrate');
+  assert.equal(first('queue:work --tries=3 -vvv'), 'queue:work');
+  assert.ok(!names('route:list --seed -v').includes('route:list'), 'other options must still exist');
+  // On its own a global option is an ordinary search word.
+  assert.ok(names('--env=testing').includes('env:decrypt'));
+  assert.ok(names('--env=testing').length < commands.length);
+});
+
 test('every example finds its own command when pasted into search', () => {
   const examples = readJson('data/examples.json');
-  const { globalOptions } = readJson('data/commands.json');
-  const globals = new Set(globalOptions.flatMap((option) => [option.name, ...(option.shortcut ?? '').split('|')]).filter(Boolean));
   let checked = 0;
   for (const [name, list] of Object.entries(examples)) {
     for (const example of list) {
-      // Global options (-v, --env, ...) are not part of a command's own options.
-      if (example.cmd.split(/\s+/).some((token) => globals.has(token.split('=')[0]))) continue;
       assert.ok(names(`php artisan ${example.cmd}`).includes(name), `"${example.cmd}" does not find ${name}`);
       checked += 1;
     }
   }
-  assert.ok(checked > 150, `only ${checked} examples checked`);
+  assert.ok(checked > 180, `only ${checked} examples checked`);
 });
 
 test('all tokens must match', () => {
