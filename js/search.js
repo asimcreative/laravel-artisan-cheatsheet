@@ -142,9 +142,13 @@
   function scoreCommand(command, query) {
     var tokens = Array.isArray(query) ? query : tokenize(query);
     if (!tokens.length) return 0;
+    // "make:model Invoice": after the full name of a command that takes
+    // arguments, other words are values, which no text on the card has to match.
+    var takesValues = tokens[0] === command.name.toLowerCase() && (command.arguments || []).length > 0;
     var total = 0;
     for (var i = 0; i < tokens.length; i++) {
       var score = scoreToken(command, tokens[i]);
+      if (score <= 0 && takesValues && tokens[i].charAt(0) !== '-') continue;
       if (score <= 0) return 0;
       total += score;
     }
