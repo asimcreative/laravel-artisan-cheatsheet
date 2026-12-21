@@ -89,6 +89,18 @@ test('options that every command accepts do not hide the command', () => {
   assert.ok(names('--env=testing').length < commands.length);
 });
 
+test('a full command name with argument values finds the command', () => {
+  assert.equal(first('php artisan make:model Invoice'), 'make:model');
+  assert.equal(first('make:controller Admin/InvoiceController --resource'), 'make:controller');
+  assert.equal(first('cache:forget homepage:v2'), 'cache:forget');
+  // The rest still has to fit: unknown options, commands without arguments,
+  // and words after a part of a name are matched as before.
+  assert.deepEqual(names('make:model Invoice --nope'), []);
+  assert.deepEqual(names('migrate:fresh zzzzqqq'), []);
+  assert.deepEqual(names('make zzzzqqq'), []);
+  assert.equal(first('db seed'), 'db:seed');
+});
+
 test('every example finds its own command when pasted into search', () => {
   const examples = readJson('data/examples.json');
   let checked = 0;

@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 - Fixed: pasting a command with an option value, such as `php artisan migrate --path=database/migrations` or `queue:work --queue=high,default`, into the search box found nothing, because `--path=...` was compared with the option name as a whole. The value after `=` is now ignored for matching. 54 of the 181 examples on the page could not be found this way; a new test checks that every example finds its own command (except the one that uses a global option).
 - Fixed: a pasted command with an option that every command accepts, such as `php artisan migrate --env=testing` or `queue:work -vvv`, found nothing, because `--env`, `-n` and `-v` are not in a command's own option list. They no longer narrow a search that has other words. The test that pastes every example into the search now covers all 181 of them.
+- Fixed: a full command with your own argument, such as `php artisan make:model Invoice` or `make:controller Admin/InvoiceController --resource`, found nothing unless the word happened to appear in one of the examples. After the complete name of a command that takes arguments, other words are now treated as values.
 
 ## 1.0.0 - 2026-12-16
 
