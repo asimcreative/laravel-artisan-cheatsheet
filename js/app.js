@@ -103,7 +103,7 @@
   // Chip counts follow the current search, so you can see which category
   // holds the matches before switching to it.
   function renderChips() {
-    var pool = state.query.trim() ? Search.search(commands, state.query) : commands;
+    var pool = state.query.trim() ? Search.search(commands, state.query, { globalOptions: data.globalOptions }) : commands;
     var counts = { all: pool.length };
     pool.forEach(function (command) {
       counts[command.category] = (counts[command.category] || 0) + 1;
@@ -205,7 +205,7 @@
   }
 
   function render() {
-    visible = Search.search(commands, state.query, { category: state.category });
+    visible = Search.search(commands, state.query, { category: state.category, globalOptions: data.globalOptions });
     state.active = -1;
     var query = state.query.trim();
     var html = '';
