@@ -20,11 +20,21 @@
     return String(text == null ? '' : text).toLowerCase().trim();
   }
 
-  /** Splits a query into tokens and drops a leading "php artisan". */
+  // What people type in front of "artisan": php, php8.3, sail, ./vendor/bin/sail.
+  var LAUNCHER = /^(php[\d.]*|(.*\/)?sail)$/;
+
+  /**
+   * Splits a query into tokens and drops the start of a pasted command up to
+   * "artisan": "php artisan", "sail artisan", "docker compose exec app php artisan".
+   */
   function tokenize(query) {
     var tokens = normalize(query).split(/\s+/).filter(Boolean);
-    if (tokens[0] === 'php' && tokens[1] === 'artisan') tokens = tokens.slice(2);
-    else if (tokens[0] === 'artisan') tokens = tokens.slice(1);
+    var limit = Math.min(tokens.length, 8);
+    for (var i = 0; i < limit; i++) {
+      if ((tokens[i] === 'artisan' || tokens[i] === './artisan') && (i === 0 || LAUNCHER.test(tokens[i - 1]))) {
+        return tokens.slice(i + 1);
+      }
+    }
     return tokens;
   }
 
