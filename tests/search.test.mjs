@@ -16,6 +16,17 @@ test('tokenize lowercases and drops a php artisan prefix', () => {
   assert.deepEqual(Search.tokenize(''), []);
 });
 
+test('tokenize drops Sail, versioned php and container prefixes before artisan', () => {
+  assert.deepEqual(Search.tokenize('sail artisan migrate:fresh --seed'), ['migrate:fresh', '--seed']);
+  assert.deepEqual(Search.tokenize('./vendor/bin/sail artisan queue:work'), ['queue:work']);
+  assert.deepEqual(Search.tokenize('php8.3 artisan route:list'), ['route:list']);
+  assert.deepEqual(Search.tokenize('php ./artisan route:list'), ['route:list']);
+  assert.deepEqual(Search.tokenize('docker compose exec app php artisan make:model Post'), ['make:model', 'post']);
+  assert.deepEqual(Search.tokenize('sail artisan'), []);
+  // Plain words that merely contain "artisan" are kept.
+  assert.deepEqual(Search.tokenize('make artisan'), ['make', 'artisan']);
+});
+
 test('fuzzyScore ranks exact > prefix > word start > substring > subsequence', () => {
   const exact = Search.fuzzyScore('migrate', 'migrate');
   const prefix = Search.fuzzyScore('migr', 'migrate:fresh');
